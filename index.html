@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>Nova AI — Twój asystent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark">✦</span>
+        <span>nova<span class="brand-ai">.ai</span></span>
+      </a>
+      <button class="new-chat" id="newChat"><span>＋</span> Nowa rozmowa</button>
+      <div class="side-label">TWOJE ROZMOWY</div>
+      <div class="history-item active"><span>◌</span> Nowy czat</div>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div>
+        <div><strong>Asystent gotowy</strong><small>Model: {{ model }}</small></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">✦</span> nova.ai</div>
+        <div class="topbar-right"><span class="online-dot"></span> System online <span class="avatar">U</span></div>
+      </header>
+
+      <section class="chat-area" id="chatArea">
+        <div class="welcome" id="welcome">
+          <div class="hero-orb"><span>✦</span></div>
+          <div class="eyebrow">TWÓJ INTELIGENTNY ASYSTENT</div>
+          <h1>Hej! W czym mogę<br><span>Ci dzisiaj pomóc?</span></h1>
+          <p>Zapytaj o cokolwiek, rozpocznij nowy pomysł<br class="desktop-only"> albo po prostu porozmawiaj.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Wyjaśnij mi, jak działa sztuczna inteligencja."><span>✧</span><b>Wyjaśnij mi AI</b><small>Prosto i z przykładami</small></button>
+            <button class="suggestion" data-prompt="Pomóż mi wymyślić ciekawy projekt na weekend."><span>⌘</span><b>Wymyśl projekt</b><small>Znajdź inspirację</small></button>
+            <button class="suggestion" data-prompt="Napisz plan nauki programowania na 2 tygodnie."><span>↗</span><b>Zaplanuj naukę</b><small>Krok po kroku</small></button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <form class="composer" id="chatForm">
+          <textarea id="prompt" rows="1" placeholder="Napisz wiadomość..." aria-label="Wiadomość"></textarea>
+          <div class="composer-bottom">
+            <span class="hint">Enter — wyślij · Shift + Enter — nowa linia</span>
+            <button class="send-btn" id="sendBtn" type="submit" aria-label="Wyślij wiadomość">↑</button>
+          </div>
+        </form>
+        <div class="disclaimer">Nova AI może popełniać błędy. Ważne informacje zawsze weryfikuj.</div>
+      </footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
